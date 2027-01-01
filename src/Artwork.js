@@ -5,10 +5,7 @@ import images from "./images";
 
 function Artwork(props) {
   const [showLightbox, setShowLightbox] = useState(false);
-  const [currentArtworkIndex, setCurrentArtworkIndex] = useState(
-    props.artworkIndex,
-  );
-
+  const [currentArtworkIndex, setCurrentArtworkIndex] = useState(props.artworkIndex);
   const [lightboxImageUrl, setLightboxImageUrl] = useState("");
 
   const setCloseLightbox = () => {
@@ -53,7 +50,7 @@ function Artwork(props) {
         </div>
       </div>
       <div className="artistimage">
-        <img src={props.artwork.artistImage} alt={props.artwork.artist} />{" "}
+        <img src={props.artwork.artistImage} alt={props.artwork.artist} />
       </div>
       <div className="year">
         <h1>{props.artwork.year}</h1>
@@ -77,12 +74,20 @@ function Artwork(props) {
           </div>
         </div>
         <div className="slideshow-controls">
-          <a href={props.nextArtworkUrl}>
-            <button className="arrow right">Next &#8594;</button>
-          </a>
-          <a href={props.previousArtworkUrl}>
-            <button className="arrow left">Prev</button>
-          </a>
+          {props.artwork.id !== 1 && (
+            <a href={props.previousArtworkUrl}>
+              <button className="arrow left" aria-label="Previous artwork">
+                ← Previous
+              </button>
+            </a>
+          )}
+          {props.artwork.id !== 15 && (
+            <a href={props.nextArtworkUrl}>
+              <button className="arrow right" aria-label="Next artwork">
+                Next →
+              </button>
+            </a>
+          )}
         </div>
       </div>
       {showLightbox && (
