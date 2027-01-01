@@ -21,6 +21,11 @@
 .startslideshow .slideshow-link {
   display: inline-flex;
   align-items: center;
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
   min-height: 2.9rem;
   padding: 0.85rem 1.25rem;
   color: #fff;
@@ -171,6 +176,9 @@
 
   .startslideshow {
     width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
   }
 
   .startslideshow .slideshow-link {
